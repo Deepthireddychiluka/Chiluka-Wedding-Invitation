@@ -122,14 +122,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes knock{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
 
 /* Toran (marigold garland) along the top of the wall */
-.toran{position:absolute;left:0;right:0;top:0;z-index:5;height:clamp(80px,15vh,150px);pointer-events:none}
-.toran-rope{position:absolute;left:-10px;right:-10px;top:-4px;height:22px;background:radial-gradient(circle,#ffcf3a 0 32%,#f59a0c 50%,#c8650a 62%,transparent 66%) 0 0/20px 22px repeat-x;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
-.toran-strands{position:absolute;inset:12px 0 0;display:flex;justify-content:space-around}
-.strand{width:15px;height:var(--h,90px);transform-origin:50% 0;animation:sway var(--t,4s) ease-in-out var(--dl,0s) infinite alternate;
-  background:radial-gradient(circle,var(--c1,#ffc107) 0 30%,var(--c2,#f57c00) 52%,rgba(0,0,0,.25) 62%,transparent 66%) 0 0/15px 15px repeat-y;position:relative;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
-.strand::after{content:"";position:absolute;left:50%;bottom:-16px;width:12px;height:20px;transform:translateX(-50%);background:linear-gradient(160deg,#7ea35a,#2f5a2a);border-radius:50% 0 50% 0;rotate:45deg}
-.strand.leaf{width:22px;height:34px;background:none}
-.strand.leaf::after{bottom:auto;top:2px;width:18px;height:30px;rotate:0deg;border-radius:50% 50% 50% 50%/80% 80% 20% 20%;background:linear-gradient(90deg,#3e6b31,#87ad5f 50%,#3e6b31)}
+.toran{position:absolute;left:0;right:0;top:0;z-index:5;height:clamp(90px,17vh,170px);pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+.mg{position:absolute;display:block;width:var(--s,26px);height:var(--s,26px);background:center/contain no-repeat;rotate:var(--r,0deg)}
+.mg.o1{background-image:url("assets/images/flowers/mg-o1.webp")}.mg.o2{background-image:url("assets/images/flowers/mg-o2.webp")}.mg.o3{background-image:url("assets/images/flowers/mg-o3.webp")}
+.mg.y1{background-image:url("assets/images/flowers/mg-y1.webp")}.mg.y2{background-image:url("assets/images/flowers/mg-y2.webp")}.mg.y3{background-image:url("assets/images/flowers/mg-y3.webp")}
+.toran-rope{position:absolute;left:0;right:0;top:-8px;height:34px}
+.toran-strands{position:absolute;inset:14px 0 0}
+.strand{position:absolute;top:0;width:var(--w,22px);height:var(--h,90px);transform-origin:50% 0;animation:sway var(--t,4s) ease-in-out var(--dl,0s) infinite alternate}
+.strand .mg{left:50%;margin-left:calc(var(--s) / -2)}
+.mleaf{position:absolute;left:50%;top:0;width:var(--lw,20px);aspect-ratio:88/260;margin-left:calc(var(--lw,20px) / -2);
+  background:url("assets/images/flowers/mango-leaf.webp") center/100% 100% no-repeat;transform-origin:50% 0;rotate:var(--r,0deg);filter:brightness(var(--b,1)) saturate(1.05)}
+/* garlands hanging down both sides of the doorway */
+.side-garland{position:absolute;top:var(--sg-top,120px);bottom:0;width:30px;z-index:4;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
+.side-garland .mg{left:50%;margin-left:calc(var(--s) / -2)}
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 
 .skip{position:absolute;z-index:8;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + var(--safe-b));padding:8px 16px;border-radius:999px;
@@ -499,7 +504,8 @@ body.opened .name .ch{opacity:1;transform:none;filter:none}
       <g id="keystone" fill="#e8c877"><path d="M0 -14 L8 0 L0 14 L-8 0Z"/><circle r="3" fill="#2c140c"/></g>
     </svg>
     <div class="vignette"></div>
-    <div class="toran" aria-hidden="true"><div class="toran-rope"></div><div class="toran-strands" id="toran"></div></div>
+    <div class="side-garland" id="sgL" aria-hidden="true"></div><div class="side-garland" id="sgR" aria-hidden="true"></div>
+    <div class="toran" aria-hidden="true"><div class="toran-rope" id="toranRope"></div><div class="toran-strands" id="toran"></div></div>
   </div>
 
   <div class="gate-center">
@@ -719,17 +725,45 @@ $$('[data-orn="divider"]').forEach(el => el.innerHTML = `<g fill="none" stroke="
 $$('[data-orn="leafy"]').forEach(el => el.innerHTML = `<svg viewBox="0 0 70 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2 12h50"/><path d="M52 12c5-6 12-6 16 0c-4 6-11 6-16 0z" fill="currentColor" fill-opacity=".25"/><path d="M14 12c3-6 9-7 13-5c-4 1-8 3-13 5zM28 12c3-6 9-7 13-5c-4 1-8 3-13 5zM14 12c3 6 9 7 13 5c-4-1-8-3-13-5zM28 12c3 6 9 7 13 5c-4-1-8-3-13-5z" fill="currentColor" fill-opacity=".2"/></svg>`);
 $$('[data-orn="corner"]').forEach(el => el.innerHTML = `<g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M4 56V30M4 56H30"/><path d="M4 42c8 0 14-6 14-14M18 56c0-8 6-14 14-14"/><path d="M10 50c6-2 10-6 12-12c-6 2-10 6-12 12z" fill="currentColor" fill-opacity=".3"/><circle cx="4" cy="24" r="1.8" fill="currentColor"/><circle cx="36" cy="56" r="1.8" fill="currentColor"/></g>`);
 
-/* Toran strands */
-(function buildToran() {
-  const n = Math.max(8, Math.min(26, Math.round(innerWidth / 52)));
-  let html = "";
+/* Toran — real marigold & mango-leaf photo cut-outs */
+const MG_O = ["o1", "o2", "o3"], MG_Y = ["y1", "y2", "y3"];
+const pick = a => a[(Math.random() * a.length) | 0];
+const mg = (kind, x, y, size) => `<i class="mg ${kind}" style="--s:${size.toFixed(1)}px;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--r:${rand(0, 360) | 0}deg"></i>`;
+const mgC = (kind, y, size) => `<i class="mg ${kind}" style="--s:${size.toFixed(1)}px;top:${y.toFixed(1)}px;--r:${rand(0, 360) | 0}deg"></i>`;
+function buildToran() {
+  const W = innerWidth, sm = W < 600, short = innerHeight < 520, fs = short ? 19 : sm ? 22 : 28;   // flower size
+  // top rope: a dense, slightly scalloped row of flowers
+  let rope = ""; const step = fs * .62;
+  for (let x = -fs * .4, i = 0; x < W + fs; x += step * rand(.85, 1.1), i++)
+    rope += mg(i % 3 === 0 ? pick(MG_Y) : pick(MG_O), x, rand(-2, 4) + Math.sin(x / 30) * 1.5, fs * rand(.92, 1.12));
+  $("#toranRope").innerHTML = rope;
+  // hanging strands, alternating with mango leaves
+  const n = Math.max(7, Math.min(24, Math.round(W / (sm ? 44 : 60))));
+  const gap = W / n; let html = "";
   for (let i = 0; i < n; i++) {
-    const leaf = i % 2 === 1, yellow = i % 4 === 0;
-    const h = leaf ? 34 : Math.round(rand(55, 105) * (small() ? .8 : 1));
-    html += `<span class="strand${leaf ? " leaf" : ""}" style="--h:${h}px;--t:${rand(3, 5).toFixed(2)}s;--dl:${(-rand(0, 4)).toFixed(2)}s;${yellow ? "--c1:#fff176;--c2:#fbc02d" : ""}"></span>`;
+    const x = gap * (i + .5), anim = `--t:${rand(3.2, 5).toFixed(2)}s;--dl:${(-rand(0, 4)).toFixed(2)}s`;
+    const yellow = i % 4 === 0, s = fs * .78, count = short ? Math.round(rand(1, 2.4)) : Math.round(rand(3, 6) * (sm ? .9 : 1)) + (i % 2 ? 0 : 1);
+    let fl = ""; for (let k = 0; k < count; k++) fl += mgC(yellow ? pick(MG_Y) : pick(MG_O), k * s * .74, s * rand(.94, 1.06));
+    fl += `<i class="mleaf" style="top:${(count * s * .74 + s * .35).toFixed(1)}px;--lw:${(s * .7).toFixed(1)}px;--r:${rand(-8, 8).toFixed(1)}deg;--b:${rand(.88, 1.05).toFixed(2)}"></i>`;
+    html += `<span class="strand" style="left:${(x - 11).toFixed(1)}px;${anim}">${fl}</span>`;
+    // mango leaves fanning out between strands
+    const lx = x + gap / 2 - 11;
+    if (i < n - 1) {
+      const lw = fs * rand(.72, .86), lf = (r, b) => `<i class="mleaf" style="--lw:${lw.toFixed(1)}px;--r:${r.toFixed(1)}deg;--b:${b.toFixed(2)}"></i>`;
+      html += `<span class="strand" style="left:${lx.toFixed(1)}px;${anim}">${lf(rand(10, 20), rand(.8, .92))}${lf(rand(-20, -10), rand(.8, .92))}${lf(rand(-4, 4), rand(.95, 1.08))}</span>`;
+    }
   }
   $("#toran").innerHTML = html;
-})();
+}
+function buildSideGarlands(top, height) {
+  const sm = innerWidth < 600, s = sm ? 20 : 26, gap = s * .7;
+  ["#sgL", "#sgR"].forEach((id, side) => {
+    let html = ""; const n = Math.ceil(height / gap) + 1;
+    for (let k = 0; k < n; k++) html += mgC((k + side) % 5 === 0 ? pick(MG_Y) : pick(MG_O), k * gap, s * rand(.92, 1.08));
+    $(id).innerHTML = html;
+  });
+}
+buildToran();
 
 /* Split names into letters */
 $$(".split").forEach(el => {
@@ -751,8 +785,22 @@ const FX = (() => {
     g.fillStyle = gr; g.beginPath(); g.moveTo(0, -20); g.bezierCurveTo(16, -22, 18, 8, 0, 22); g.bezierCurveTo(-18, 8, -16, -22, 0, -20); g.fill();
     g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, -14); g.quadraticCurveTo(2, 2, 0, 16); g.stroke();
   });
-  const petals = [petalSprite("#ffe3e6", "#e88a98"), petalSprite("#ffd6dc", "#c9506a"), petalSprite("#fff0e6", "#f2b8a6"),
-                  petalSprite("#fff4cc", "#e2b04a"), petalSprite("#fff8e6", "#e9cfa0"), petalSprite("#ffd0d6", "#a8243e")];
+  const petals = [petalSprite("#ffd6dc", "#c9506a"), petalSprite("#ffd0d6", "#a8243e")];
+  // swap in real rose-petal photo cut-outs (plus a few marigold heads) once they load
+  (() => {
+    const srcs = ["petal1", "petal2", "petal3"].map(n => `assets/images/flowers/${n}.webp`);
+    const real = [];
+    Promise.all(srcs.map(src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }))).then(ims => {
+      ims.filter(Boolean).forEach(im => {
+        const k = 44 / Math.max(im.width, im.height);
+        [0, 1].forEach(v => real.push(mk(Math.round(im.width * k), Math.round(im.height * k), (g, w, h) => {
+          if (v && "filter" in g) g.filter = "hue-rotate(-14deg) saturate(.75) brightness(1.5)";   // softer pink variant
+          g.drawImage(im, 0, 0, w, h);
+        })));
+      });
+      if (real.length) petals.splice(0, petals.length, ...real);
+    });
+  })();
   const spark = mk(32, 32, (g, w) => {
     g.translate(w / 2, w / 2);
     const gr = g.createRadialGradient(0, 0, 0, 0, 0, 16); gr.addColorStop(0, "rgba(255,248,220,1)"); gr.addColorStop(.25, "rgba(241,217,160,.9)"); gr.addColorStop(1, "rgba(201,162,74,0)");
@@ -770,9 +818,9 @@ const FX = (() => {
 
   const petal = (o = {}) => Object.assign({
     type: "petal", img: petals[(Math.random() * petals.length) | 0],
-    x: rand(-20, W + 20), y: rand(-H * .6, -20), vx: rand(-.3, .3), vy: rand(.5, 1.1), s: rand(.32, .72),
+    x: rand(-20, W + 20), y: rand(-H * .6, -20), vx: rand(-.3, .3), vy: rand(.5, 1.1), s: rand(.36, .7),
     r: rand(0, 6.28), vr: rand(-.02, .02), flip: rand(0, 6.28), vf: rand(.02, .05),
-    sway: rand(.4, 1.1), phase: rand(0, 6.28), ambient: true, a: rand(.6, .9)
+    sway: rand(.4, 1.1), phase: rand(0, 6.28), ambient: true, a: rand(.72, .92)
   }, o);
   let ambientTarget = 0;
   const setAmbient = n => { ambientTarget = reduceMotion ? 0 : n; };
@@ -811,7 +859,7 @@ const FX = (() => {
             else { parts.splice(i, 1); continue; }
           }
           ctx.save(); ctx.globalAlpha = p.a; ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(p.s, p.s * Math.max(.15, Math.abs(Math.cos(p.flip))));
-          ctx.drawImage(p.img, -20, -24); ctx.restore();
+          ctx.drawImage(p.img, -p.img.width / 2, -p.img.height / 2); ctx.restore();
         } else {
           p.life -= p.decay * dt;
           if (p.life <= 0) { parts.splice(i, 1); continue; }
@@ -893,6 +941,12 @@ const FX = (() => {
     $("#frame2").setAttribute("d", arch(dx - 14, dy - 14, dw + 28, dh + 14, rise + 8));
     $("#frame3").setAttribute("d", arch(dx - 24, dy - 24, dw + 48, dh + 24, rise + 12));
     $("#keystone").setAttribute("transform", `translate(${W / 2} ${dy - 14})`);
+    // side garlands hang along both door jambs, from where the arch meets the sides
+    const sgTop = dy + rise * .55;
+    const cL = Math.max(dx - 15, 13), cR = Math.min(dx + dw + 15, W - 13);
+    $("#sgL").style.cssText = `top:${sgTop}px;left:${cL - 15}px`;
+    $("#sgR").style.cssText = `top:${sgTop}px;left:${cR - 15}px`;
+    buildSideGarlands(sgTop, H - sgTop);
     // inner carved border on each door, following the arch
     const hw = dw / 2;
     $$(".door").forEach(d => {
@@ -902,7 +956,8 @@ const FX = (() => {
       d.querySelector(".dl2").setAttribute("d", inset(Math.max(18, hw * .1)));
     });
   }
-  layout(); addEventListener("resize", layout);
+  layout();
+  let rT; addEventListener("resize", () => { layout(); clearTimeout(rT); rT = setTimeout(buildToran, 200); });
 
   function open(quick) {
     if (busy || gate.classList.contains("opening")) return; busy = true;

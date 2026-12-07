@@ -22,3 +22,10 @@ Floral photographs from [Unsplash](https://unsplash.com/license), free to use un
 
 ## Preview locally
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
+
+Marigold, mango-leaf and rose-petal cut-outs (`assets/images/flowers/`) are cropped from Wikimedia Commons photos. The cut-outs are shared under the same licences:
+- Marigolds `mg-y1`: "Tagetes erecta 01" by Lestat (Jan Mehlich), CC BY-SA 3.0
+- Marigolds `mg-y2`, `mg-y3`, `mg-o1`, `mg-o2`: "Tagetes erecta 23122014 (3)", "26122014 (2)", "26122014 (1)" and "26122014 (3)" by Joydeep, CC BY-SA 3.0
+- Marigold `mg-o3`: "Tagetes erecta Marigold flower at Madhurawada 01" by Adityamadhav83, CC BY-SA 3.0
+- Mango leaf: "Mango leaf 3" by Elayabharathi Saravanan, CC BY-SA 4.0
+- Rose petals: "Red Rose Petals (4386388455)" by THOR, CC BY 2.0
