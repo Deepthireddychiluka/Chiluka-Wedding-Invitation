@@ -749,7 +749,7 @@ const CONFIG = {
   venue: "KBR Convention, Mansoorabad, Hyderabad",
   mapQuery: "KBR Convention, Mansoorabad, Hyderabad",
   // One card per celebration. status: "now" (this invitation) or "soon".
-  // day / time / place / dress (+ swatch colour) are shown on the card; leave "" until known.
+  // day / time / place are shown on the card; leave "" until known. The dress line appears only once "dress" is filled in (+ optional swatch colour).
   // scene picks the illustration: ring · mehendi · haldi · bride · kalash. Add "link" when a page exists.
   celebrations: [
     { name: "Engagement",   te: "నిశ్చితార్థం",  status: "now",  icon: "ring",    day: "Saturday, 26 December 2026", time: "7:00 PM onwards", place: "KBR Convention, Mansoorabad", dress: "", swatch: "" },
@@ -1123,7 +1123,7 @@ const assetsReady = (() => {
           <li>${svg(RI.clock)}<span>${c.time || "Time to be announced"}</span></li>
           <li>${svg(RI.pin)}<span>${c.place || "Venue to be announced"}</span></li>
         </ul>
-        <p class="fc-dress"><i style="--sw:${c.swatch || "linear-gradient(135deg,#ead6a6,#c6a15b)"}"></i><span>Dress code · ${c.dress || "to be shared soon"}</span></p>
+        ${c.dress ? `<p class="fc-dress"><i style="--sw:${c.swatch || "linear-gradient(135deg,#ead6a6,#c6a15b)"}"></i><span>Dress code · ${c.dress}</span></p>` : ""}
         ${c.link ? `<a class="pill" href="${c.link}">View invitation</a>` : `<span class="pill">${c.status === "now" ? "You're invited" : "Details coming soon"}</span>`}
       </div></article>`).join("");
   const cards = $$(".fcard", stage);
