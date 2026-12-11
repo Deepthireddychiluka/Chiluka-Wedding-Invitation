@@ -1,6 +1,6 @@
 # Chiluka Wedding Invitation
 
-Engagement invitation website for **Preetham & Deepthi**, on Saturday, 26 December 2026 at 7:00 PM, KBR Convention, Mansoorabad, Hyderabad.
+Engagement invitation website for **Deepthi & Preetham**, on Saturday, 26 December 2026 at 7:00 PM, KBR Convention, Mansoorabad, Hyderabad.
 
 It is a fully static site: one `index.html` (all CSS and JS inline) plus images in `assets/images/`. There is no build step.
 
@@ -12,13 +12,17 @@ It is a fully static site: one `index.html` (all CSS and JS inline) plus images 
 ## Editing details
 All event data is in the `CONFIG` object near the top of the `<script>` in `index.html`: names, date and time, venue, the map query, and the list of celebrations.
 
-- **Add a future event** (Mehendi, Haldi, Pellikuthuru, Wedding…): fill in its `when` and `where`, and when it has its own page (for example `wedding/index.html`), add `link: "wedding/"`. Its card then shows "View invitation".
+- **Fill in a future event** (Mehendi, Haldi, Pellikuthuru, Wedding…): each one is a card in the "Our Celebrations" carousel. Set its `day`, `time`, `place`, and optionally `dress` (e.g. "Shades of yellow") with a `swatch` colour (e.g. "#f4c430"). Empty fields show "to be announced". When the event gets its own page (for example `wedding/index.html`), add `link: "wedding/"` and the card shows "View invitation".
 - **Link preview image** (WhatsApp, etc.): the `og:image` meta tag uses an absolute GitHub Pages URL. Update it if the repo or username changes.
+
+## Design
+Opening: a wine-velvet cover on blush ("Tap to open"), with soft-focus roses in front and behind. Then the first page, Save the Date (pull the tassel to unroll the scroll), the celebrations carousel, and the venue. Fonts: Playfair Display, Montserrat and Tiro Telugu, from Google Fonts.
 
 ## Photo credits
 Floral photographs from [Unsplash](https://unsplash.com/license), free to use under the Unsplash License:
 - Red roses (`hero-roses*.jpg`), by Kelly Sikkema: https://unsplash.com/photos/QA3koHXkUM4
-- Ranunculus (`ranunculus.jpg`), by Guillaume Lorain: https://unsplash.com/photos/d7j9Nq8IBdY
+- Ranunculus (`ranunculus.jpg`, not used by the current design), by Guillaume Lorain: https://unsplash.com/photos/d7j9Nq8IBdY
+- The rose cut-outs in `assets/images/flowers/rose*.webp` are cropped from the red roses photo above.
 
 ## Preview locally
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
