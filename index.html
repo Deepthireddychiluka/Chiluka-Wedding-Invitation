@@ -43,9 +43,9 @@
   --wine-l:#8e3346;
   --gold:#c6a15b;
   --gold-l:#ead6a6;
-  --gold-d:#94723a;
+  --gold-d:#846430;
   --ink:#4a2a2e;
-  --ink-soft:#7d5d5d;
+  --ink-soft:#6f5250;
   --gold-ink:linear-gradient(110deg,#8a6a2e 0%,#b8924a 22%,#e4c98e 40%,#f3e2b6 48%,#c6a15b 60%,#8a6a2e 82%,#b8924a 100%);
   --f-head:"Playfair Display",Georgia,"Times New Roman",serif;
   --f-sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
@@ -56,7 +56,7 @@
   --safe-t:env(safe-area-inset-top,0px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--ivory)}
+html{text-rendering:optimizeLegibility;font-kerning:normal;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--ivory)}
 body{
   margin:0;color:var(--ink);font-family:var(--f-sans);font-size:clamp(.95rem,.9rem + .25vw,1.08rem);line-height:1.65;
   background-color:var(--ivory);
@@ -72,6 +72,9 @@ body.locked{overflow:hidden;height:100%}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,.sec-title{text-wrap:balance}
+p{text-wrap:pretty}
+:where(a,button,iframe,[tabindex]):focus-visible{outline:2px solid var(--gold-d);outline-offset:3px;border-radius:6px}
 ::selection{background:var(--gold-l);color:var(--wine-d)}
 .gold-ink{background:var(--gold-ink);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shimmer 7s linear infinite}
 @keyframes shimmer{to{background-position:-250% 0}}
@@ -172,7 +175,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .g-tap{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.65em;min-width:min(230px,70vw);padding:.95em 2em;border-radius:999px;border:1px solid #d8b878;white-space:nowrap;
   font-family:var(--f-sans);font-weight:700;font-size:clamp(.8rem,3.6vw,1rem);letter-spacing:.16em;text-transform:uppercase;color:#f6e6c4;
   background:linear-gradient(135deg,#8a2a3d,#6e1f2f 50%,#53162a);box-shadow:0 12px 26px -10px rgba(74,18,32,.7),inset 0 1px 0 rgba(255,220,220,.25);
-  animation:rise .8s var(--ease-out) both,tapPulse 2.2s ease-in-out .8s infinite}
+  animation:rise .8s var(--ease-out) both}
 .g-tap svg{width:1.3em;height:1.3em;flex:none;animation:tapHint 1.6s ease-in-out infinite}
 .g-tap::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,236,200,.38) 50%,transparent 65%);transform:translateX(-120%);animation:tapShine 3.2s ease-in-out 1.2s infinite}
 @keyframes tapShine{55%,100%{transform:translateX(120%)}}
@@ -200,11 +203,6 @@ button{font:inherit;color:inherit;cursor:pointer}
    ========================================================= */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:110}
 #progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:95;background:linear-gradient(90deg,var(--wine),var(--gold),var(--gold-l))}
-#cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(110,31,47,.55);pointer-events:none;z-index:120;
-  transition:width .3s,height .3s,margin .3s,background-color .3s,opacity .3s;display:none}
-#cursor.hidden{opacity:0}
-#cursor.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(198,161,91,.16);border-color:var(--gold)}
-@media (hover:hover) and (pointer:fine){#cursor{display:block}}
 
 /* 3D-looking roses fixed at the screen edges: bloom, sway, drift with scroll */
 .edge-roses{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
@@ -213,6 +211,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   transition:scale 1.6s cubic-bezier(.3,1.4,.5,1) var(--d,0s),opacity 1s ease var(--d,0s);
   filter:drop-shadow(0 10px 14px rgba(90,20,30,.3));animation:esway var(--t,7s) ease-in-out infinite alternate}
 body.opened .e-rose{scale:1;opacity:1}
+@media (max-width:600px){.edge-roses .e-rose:nth-child(n+3){display:none}}
 body.locked .e-rose{scale:.2;opacity:0;transition-delay:0s}
 @keyframes esway{from{rotate:calc(var(--r,0deg) - 5deg)}to{rotate:calc(var(--r,0deg) + 5deg)}}
 
@@ -222,7 +221,7 @@ body.locked .e-rose{scale:.2;opacity:0;transition-delay:0s}
   border:1px solid rgba(198,161,91,.55);box-shadow:0 12px 30px -10px rgba(74,18,32,.35);transition:transform .5s ease}
 body.opened .dock{transform:translate(-50%,0);transition:transform 1s var(--ease-out) 3s}
 body.opened.locked .dock{transform:translate(-50%,160%);transition:transform .5s ease}
-.dock a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--wine);padding:7px clamp(12px,4vw,20px);border-radius:999px;font-family:var(--f-sans);font-weight:600;font-size:clamp(.54rem,2vw,.62rem);letter-spacing:.12em;text-transform:uppercase;transition:background .35s,color .35s}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--wine);padding:7px clamp(12px,4vw,20px);border-radius:999px;font-family:var(--f-sans);font-weight:600;font-size:clamp(.6rem,2.2vw,.66rem);letter-spacing:.12em;text-transform:uppercase;transition:background .35s,color .35s}
 .dock a svg{width:20px;height:20px}
 .dock a.on{background:linear-gradient(135deg,#8a2a3d,#6e1f2f 55%,#53162a);color:#f6e6c4}
 @media (max-width:330px),(orientation:landscape) and (max-height:520px){.dock a span{display:none}.dock a{padding:9px 14px}}
@@ -405,7 +404,7 @@ body.opened .unveil{opacity:1;filter:none;clip-path:inset(-30% -2% -30% -2%)}
 .fc-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,250,243,0) 55%,#fffaf3 100%)}
 .fc-ic{position:relative;width:64px;height:64px;margin:-34px auto 0;border-radius:50%;display:grid;place-items:center;z-index:2;color:var(--wine);
   background:radial-gradient(circle at 35% 30%,#fff7dc,#ead6a6 55%,#c6a15b);box-shadow:0 0 0 4px #fffaf3,0 10px 18px -8px rgba(74,18,32,.6)}
-.fc-ic svg{width:30px;height:30px;animation:icBob 3s ease-in-out infinite}
+.fc-ic svg{width:30px;height:30px}
 @keyframes icBob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg)}}
 .fc-body{position:relative;padding:6px clamp(16px,5vw,22px) 20px;text-align:center}
 .fc-name{font-family:var(--f-head);font-style:italic;font-weight:500;font-size:clamp(1.9rem,7vw,2.3rem);line-height:1.1;margin:0;color:var(--wine)}
@@ -421,8 +420,9 @@ body.opened .unveil{opacity:1;filter:none;clip-path:inset(-30% -2% -30% -2%)}
 .car-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(110,31,47,.4);background:rgba(255,251,246,.8);color:var(--wine);display:grid;place-items:center}
 .car-btn svg{width:18px;height:18px}
 .car-dots{display:flex;gap:8px}
-.car-dots button{width:8px;height:8px;padding:0;border-radius:99px;border:0;background:rgba(110,31,47,.25);transition:width .4s var(--ease-out),background .4s}
+.car-dots button{position:relative;width:8px;height:8px;padding:0;border-radius:99px;border:0;background:rgba(110,31,47,.25);transition:width .4s var(--ease-out),background .4s}
 .car-dots button.on{width:26px;background:var(--wine)}
+.car-dots button::before{content:"";position:absolute;inset:-18px -5px}
 .swipe-hint{text-align:center;margin:10px 0 0;font-family:var(--f-sans);font-size:.64rem;font-weight:600;letter-spacing:.24em;color:var(--ink-soft);text-transform:uppercase}
 
 /* =========================================================
@@ -464,8 +464,10 @@ body.opened .unveil{opacity:1;filter:none;clip-path:inset(-30% -2% -30% -2%)}
 .map iframe{display:block;width:100%;aspect-ratio:16/8;min-height:240px;border:0;border-radius:18px;filter:sepia(.18) saturate(.9)}
 @media (max-width:640px){.map iframe{aspect-ratio:4/3.2}}
 .end{padding-bottom:calc(110px + var(--safe-b))}
-.foot{text-align:center;margin-top:clamp(28px,5vh,44px);font-family:var(--f-sans);font-size:.64rem;font-weight:600;letter-spacing:.28em;color:var(--ink-soft);text-transform:uppercase}
-.foot svg{width:12px;height:12px;vertical-align:-1px;color:var(--wine)}
+.foot{text-align:center;margin-top:clamp(36px,6vh,56px)}
+.foot .ornament{margin:0 auto}
+.foot-names{margin:.5em 0 0;font-family:var(--f-head);font-style:italic;font-weight:500;font-size:clamp(1.4rem,4.6vw,1.8rem);color:var(--wine)}
+.foot-date{margin:.2em 0 0;font-family:var(--f-sans);font-weight:600;font-size:.72rem;letter-spacing:.32em;color:var(--gold-d)}
 .toast{position:fixed;left:50%;bottom:calc(90px + var(--safe-b));transform:translate(-50%,20px);z-index:96;padding:12px 20px;border-radius:999px;background:var(--wine);color:#f8e8c8;border:1px solid #d8b878;font-family:var(--f-sans);font-weight:600;font-size:.7rem;letter-spacing:.12em;opacity:0;pointer-events:none;transition:.5s var(--ease-out)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -485,7 +487,7 @@ body.opened .unveil{opacity:1;filter:none;clip-path:inset(-30% -2% -30% -2%)}
 /* pause animations that are off-screen; keep motion on for everyone, only calm endless loops */
 .off *,.off *::before,.off *::after,#gate.gone *,#gate.gone *::before,#gate.gone *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
-  .strand,.hero-mandala svg,.g-rose span,.e-rose{animation:none!important}
+  .strand,.hero-mandala svg,.g-rose span,.e-rose,.book,.g-tap svg,.g-tap::after,.scroll-cue svg,.pull-hint svg,.tassel,.route .pulse,.gold-ink{animation:none!important}
   html{scroll-behavior:auto}
 }
 </style>
@@ -568,7 +570,6 @@ body.opened .unveil{opacity:1;filter:none;clip-path:inset(-30% -2% -30% -2%)}
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="progress" aria-hidden="true"></div>
-<div id="cursor" class="hidden" aria-hidden="true"></div>
 <div class="edge-roses" aria-hidden="true">
   <i class="e-rose" style="--w:clamp(100px,28vmin,230px);left:calc(clamp(100px,28vmin,230px) * -.42);bottom:calc(clamp(100px,28vmin,230px) * -.3);--r:20deg;--py:-70;--d:1.8s;--t:8s;background-image:url('assets/images/flowers/rose-pair.webp')"></i>
   <i class="e-rose" style="--w:clamp(92px,26vmin,210px);right:calc(clamp(92px,26vmin,210px) * -.42);bottom:calc(clamp(92px,26vmin,210px) * -.22);--r:-30deg;--py:-50;--d:2s;--t:9s;background-image:url('assets/images/flowers/rose-cluster.webp')"></i>
@@ -722,7 +723,11 @@ body.opened .unveil{opacity:1;filter:none;clip-path:inset(-30% -2% -30% -2%)}
       <a class="btn alt" id="waBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2A9.7 9.7 0 0 0 3.7 16.9L2.3 21.8l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3z"/></svg>WhatsApp</a>
       <button class="btn alt" id="closeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 21.5h13"/></svg>Close invitation</button>
     </div>
-    <p class="foot">Made with <svg viewBox="0 0 24 24" fill="currentColor" aria-label="love"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg> for Deepthi &amp; Preetham</p>
+    <footer class="foot" data-reveal="blur">
+      <svg class="ornament" data-orn="divider" viewBox="0 0 280 30" aria-hidden="true"></svg>
+      <p class="foot-names">Deepthi &amp; Preetham</p>
+      <p class="foot-date">26 · 12 · 2026</p>
+    </footer>
   </div>
 </section>
 </main>
@@ -765,7 +770,6 @@ const CONFIG = {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const rand = (a, b) => a + Math.random() * (b - a);
 const small = () => innerWidth < 600;
 const IMG = n => `assets/images/flowers/${n}.webp`;
@@ -948,32 +952,14 @@ const FX = (() => {
 })();
 
 /* =========================================================
-   POINTER MAGIC — sparkle trail, tap hearts, cursor, ripples
+   TOUCH FEEDBACK — a soft ripple on buttons
    ========================================================= */
-(() => {
-  let lastT = 0;
-  addEventListener("pointermove", e => {
-    const now = performance.now();
-    if (now - lastT < (finePointer ? 30 : 45)) return;
-    lastT = now; FX.sparkle(e.clientX, e.clientY, 1);
-  }, { passive: true });
-  addEventListener("pointerdown", e => {
-    if (!document.body.classList.contains("opened") || e.target.closest(".car, .tassel")) return;
-    FX.hearts(e.clientX, e.clientY, e.target.closest("button,a") ? 5 : 7);
-  }, { passive: true });
-  document.addEventListener("pointerdown", e => {
-    const b = e.target.closest(".btn"); if (!b) return;
-    const r = b.getBoundingClientRect(), s = document.createElement("span"), d = Math.max(r.width, r.height);
-    s.className = "ripple"; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
-    b.appendChild(s); setTimeout(() => s.remove(), 700);
-  });
-  if (!finePointer) return;
-  const c = $("#cursor"); let x = 0, y = 0, tx = 0, ty = 0;
-  addEventListener("pointermove", e => { if (c.classList.contains("hidden")) { x = e.clientX; y = e.clientY; c.classList.remove("hidden"); } tx = e.clientX; ty = e.clientY; }, { passive: true });
-  document.addEventListener("pointerleave", () => c.classList.add("hidden"));
-  document.addEventListener("pointerover", e => c.classList.toggle("big", !!e.target.closest("a,button")));
-  (function loop() { x += (tx - x) * .18; y += (ty - y) * .18; c.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); })();
-})();
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest(".btn"); if (!b) return;
+  const r = b.getBoundingClientRect(), s = document.createElement("span"), d = Math.max(r.width, r.height);
+  s.className = "ripple"; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  b.appendChild(s); setTimeout(() => s.remove(), 700);
+});
 
 /* =========================================================
    PRELOADER — everything loads behind the cover first
@@ -1029,7 +1015,7 @@ const assetsReady = (() => {
     if (quick === true) {
       gate.classList.add("instant", "opening", "through"); void gate.offsetWidth;
       document.body.classList.remove("locked"); document.body.classList.add("opened");
-      FX.setAmbient(small() ? 4 : 8); sweepNames();
+      FX.setAmbient(small() ? 3 : 5); sweepNames();
       requestAnimationFrame(() => { gate.classList.remove("instant"); gate.classList.add("gone"); busy = false; });
       return;
     }
@@ -1037,9 +1023,9 @@ const assetsReady = (() => {
     if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
     const r = book.getBoundingClientRect();
     FX.hearts(r.left + r.width / 2, r.top + r.height / 2, 8);
-    setTimeout(() => FX.shower(small() ? 14 : 22), 1000);                         // petals fall as the cover opens
+    setTimeout(() => FX.shower(small() ? 10 : 16), 1000);                         // petals fall as the cover opens
     setTimeout(() => { gate.classList.add("through"); document.body.classList.remove("locked"); document.body.classList.add("opened"); sweepNames(); }, 1900);
-    setTimeout(() => FX.setAmbient(small() ? 4 : 8), 2600);
+    setTimeout(() => FX.setAmbient(small() ? 3 : 5), 2600);
     setTimeout(() => { gate.classList.add("gone"); busy = false; }, 3500);
   }
   function close() {
@@ -1054,7 +1040,7 @@ const assetsReady = (() => {
       gate.classList.remove("through");                          // step back from the page
       setTimeout(() => gate.classList.remove("opening"), 1500);  // then the cover closes
       FX.setAmbient(0);
-      setTimeout(() => { document.body.classList.remove("opened"); FX.shower(small() ? 12 : 20); book.focus({ preventScroll: true }); busy = false; }, 3600);
+      setTimeout(() => { document.body.classList.remove("opened"); FX.shower(small() ? 8 : 14); book.focus({ preventScroll: true }); busy = false; }, 3600);
     });
   }
   book.addEventListener("click", () => open());
@@ -1076,7 +1062,7 @@ const assetsReady = (() => {
     setTimeout(() => {
       const r = $(".roll", wrap).getBoundingClientRect();
       FX.confetti(r.left + r.width / 2, r.top, small() ? 36 : 60);
-      FX.shower(small() ? 14 : 22);
+      FX.shower(small() ? 10 : 16);
     }, 1500);
   }
   tassel.addEventListener("click", unroll);
